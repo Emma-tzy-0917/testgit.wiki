@@ -29,8 +29,8 @@ src
 
 ###2、注意点
 
-#### 1
-> 使用<code>import</code>, <code>export</code>方法。
+> #### 1 
+使用<code>import</code>, <code>export</code>方法。
 
 #### 2> 
 页面<code>loading</code>的状态，不要一个一个请求单独去设置，只需要在页面<code>onLoad</code>的时候，加入<code>uitls.requestListner</code>去监听loading的状态，具体如下：
