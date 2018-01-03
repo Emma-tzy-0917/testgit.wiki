@@ -29,9 +29,9 @@ src
 
 ### 2、注意点
 
-> #### 1 使用<code>import</code>, <code>export</code>方法。
+1. 使用<code>import</code>, <code>export</code>方法。
 
-> #### 2 页面<code>loading</code>的状态，不要一个一个请求单独去设置，只需要在页面<code>onLoad</code>的时候，加入<code>uitls.requestListner</code>去监听loading的状态，具体如下：
+2. 页面<code>loading</code>的状态，不要一个一个请求单独去设置，只需要在页面<code>onLoad</code>的时候，加入<code>uitls.requestListner</code>去监听loading的状态，具体如下：
 
 ```
 onLoad: function() {
@@ -43,11 +43,11 @@ onLoad: function() {
 }
 ```
 
-> #### 3 utils中的<code>promiseWrap</code>可以将含有<code>success</code>、<code>fail</code>、<code>complete</code>方法的异步函数封装成<code>promise</code>函数
+3. utils中的<code>promiseWrap</code>可以将含有<code>success</code>、<code>fail</code>、<code>complete</code>方法的异步函数封装成<code>promise</code>函数
 
 <code>utils</code>中的<code>request</code>封装了微信的的<code>wx.request</code>、<code>wx.uploadFile</code>、<code>wx.downloadFile</code>方法，如果不传入第三个参数，默认发<code>request</code>，这三个函数由于都有并发限制，所以都加入了队列，同样可以使用<code>uitls.requestListner</code>方法。
 
-> #### 4 对于长列表数据，基于体验与微信本身对小程序内存的限制，需要对其实现懒加载（对应组件lazyLoad）。组件需要监听小程序本身的组件<code>scroll-view</code>的<code>bindscroll</code>方法，且在<code>init</code>时传入列表元素的高度（因此此组件只适用于元素高度固定的）等参数。当页面滚动到需要实行懒加载的地方时，组件会将<code>this.data.zx_lazyLoad.index</code>的值设置为当前的index。
+4. 对于长列表数据，基于体验与微信本身对小程序内存的限制，需要对其实现懒加载（对应组件lazyLoad）。组件需要监听小程序本身的组件<code>scroll-view</code>的<code>bindscroll</code>方法，且在<code>init</code>时传入列表元素的高度（因此此组件只适用于元素高度固定的）等参数。当页面滚动到需要实行懒加载的地方时，组件会将<code>this.data.zx_lazyLoad.index</code>的值设置为当前的index。
 
 对于这个<code>index</code>，你可以在页面图片数组的<code>index</code>和这个<code>index</code>的值相同时，将图片数据内添加一个<code>show</code>属性，并将其设为<code>true</code>。
 
